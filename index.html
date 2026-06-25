@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber Lab - Tiara</title>
+    <style>
+        body { 
+            font-family: "Courier New", Courier, monospace; 
+            background-color: #0d0e15; 
+            background-image: url("https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1920");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #00ff66; 
+            padding: 40px; 
+        }
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background-color: rgba(18, 19, 26, 0.93); 
+            padding: 40px; 
+            border: 2px solid #00ff66; 
+            border-radius: 8px; 
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.4); 
+        }
+        h1 { color: #00ff66; text-align: center; font-size: 32px; text-transform: uppercase; letter-spacing: 2px; margin-top: 0; text-shadow: 0 0 10px rgba(0,255,102,0.5); }
+        .status { text-align: center; margin-bottom: 30px; font-size: 14px; color: #00e5ff; font-weight: bold; }
+        .status-badge { background-color: #00ff66; color: #000; padding: 2px 6px; border-radius: 3px; font-weight: bold; }
+        h3 { color: #00e5ff; border-bottom: 1px dashed #00ff66; padding-bottom: 8px; margin-top: 30px; font-size: 18px; text-transform: uppercase; }
+        .btn { display: inline-block; margin: 5px; padding: 8px 12px; border: 1px solid #00ff66; background-color: transparent; color: #00ff66; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 12px; transition: 0.3s; cursor: pointer; }
+        .btn:hover { background-color: #00ff66; color: #000; box-shadow: 0 0 10px rgba(0,255,102,0.8); }
+        ul { list-style-type: none; padding-left: 0; }
+        li { margin-bottom: 12px; line-height: 1.5; padding-left: 25px; position: relative; }
+        .done { color: #00ff66; }
+        .done::before { content: "[✓]"; position: absolute; left: 0; color: #00ff66; font-weight: bold; }
+        .next { color: #00e5ff; }
+        .next::before { content: "[▶]"; position: absolute; left: 0; color: #00e5ff; font-weight: bold; }
+        .future { color: #666; }
+        .future::before { content: "[⏳]"; position: absolute; left: 0; color: #666; }
+        .desc { font-size: 12px; color: #888; display: block; margin-top: 2px; padding-left: 5px; }
+        
+        .interactive-panel { background: rgba(0,0,0,0.6); border: 1px solid #00e5ff; padding: 15px; margin-top: 15px; border-radius: 4px; display: none; }
+        .code-box { background: #000; color: #00ff66; padding: 8px; border-left: 3px solid #00ff66; font-size: 13px; margin: 10px 0; overflow-x: auto; }
+
+        /* Gaya baru untuk Kotak Dropzone / File Share */
+        .dropzone-box {
+            border: 2px dashed #00ff66;
+            padding: 30px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 6px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .dropzone-box:hover {
+            background: rgba(0, 255, 102, 0.1);
+            box-shadow: 0 0 15px rgba(0,255,102,0.3);
+        }
+    </style>
+    <script>
+        function showTab(tabId) {
+            document.getElementById("panel-nmap").style.display = "none";
+            document.getElementById("panel-tcpdump").style.display = "none";
+            document.getElementById("panel-arp").style.display = "none";
+            document.getElementById(tabId).style.display = "block";
+        }
+        function triggerUpload() {
+            alert("[ ENCRYPTED SYSTEM WARNING ]\nFitur Dropzone terdeteksi privat. Sistem backend pengaman file sedang disiapkan untuk proyek selanjutnya!");
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ TIARA CYBER LAB ⚡</h1>
+        <div class="status">System Status: <span class="status-badge">ONLINE</span> | Host: Ubuntu Server + Nginx</div>
+        
+        <p>Selamat datang di infrastruktur server lokal saya. Halaman ini di-hosting langsung dari mesin Linux dan digunakan sebagai pusat dokumentasi serta lab eksperimen jaringan.</p>
+
+        <h3>🌐 Navigasi Belajar Linux dan Jaringan</h3>
+        <a href="https://linuxjourney.com" target="_blank" class="btn">Linux Journey (Dasar)</a>
+        <a href="https://www.netacad.com" target="_blank" class="btn">Cisco Networking Academy</a>
+        <a href="https://overthewire.org/wargames/bandit/" target="_blank" class="btn">Bandit OverTheWire</a>
+
+        <h3>📂 SECURE FILE DROPZONE (PRIBADI)</h3>
+        <div class="dropzone-box" onclick="triggerUpload()">
+            <span style="font-size: 24px;">📥</span>
+            <p style="margin: 10px 0 5px 0; font-weight: bold;">DRAG & DROP FILE INTEL DI SINI</p>
+            <span style="font-size: 11px; color: #888;">Format otomatis diubah menjadi Enkripsi AES-256 lokal</span>
+        </div>
+
+        <h3>📋 DETEKTIF JARINGAN (INTERACTIVE CHEAT SHEET)</h3>
+        <p style="font-size: 12px; color: #00e5ff;">[ Klik tombol di bawah ini untuk membuka data intelijen ]</p>
+        <button class="btn" onclick="showTab(panel-nmap)">1. NMAP (Recon Target)</button>
+        <button class="btn" onclick="showTab(panel-tcpdump)">2. TCPDUMP (Sadap Paket)</button>
+        <button class="btn" onclick="showTab(panel-arp)">3. ARP (Bongkar KTP)</button>
+
+        <div id="panel-nmap" class="interactive-panel">
+            <strong style="color: #00e5ff;">[ TARGET RECONNAISSANCE ]</strong>
+            <div class="code-box">sudo nmap -T2 192.168.8.165</div>
+            <span style="font-size: 12px; color: #ccc;">Fungsi: Melacak status keaktifan target (Host is up) dan mendeteksi pintu port aplikasi yang terbuka tanpa memicu kecurigaan sistem keamanan (Slow Scan).</span>
+        </div>
+
+        <div id="panel-tcpdump" class="interactive-panel">
+            <strong style="color: #00e5ff;">[ PACKET SNIFFING & MONITOR ]</strong>
+            <div class="code-box">sudo tcpdump -i [nama_interface] icmp</div>
+            <span style="font-size: 12px; color: #ccc;">Fungsi: Menyadap lalu lintas pesan ICMP secara real-time. Echo Request menandakan ketukan interogasi masuk, dan Echo Reply menandakan respons balik dari target.</span>
+        </div>
+
+        <div id="panel-arp" class="interactive-panel">
+            <strong style="color: #00e5ff;">[ HARDWARE IDENTIFICATION ]</strong>
+            <div class="code-box">arp -an</div>
+            <span style="font-size: 12px; color: #ccc;">Fungsi: Memetakan tabel IP beserta MAC Address fisik semua perangkat yang berada di dalam jaringan lokal Wi-Fi yang sama.</span>
+        </div>
+
+        <h3>📊 Roadmap dan Progress Lab</h3>
+        <ul>
+            <li class="done">Phase 01: Linux Command Infiltration<span class="desc">Menguasai 100 perintah dasar Linux untuk navigasi sistem.</span></li>
+            <li class="done">Phase 02: Network Fundamental & Sniffing<span class="desc">Membedah IP Address, traceroute, nslookup, dan tcpdump.</span></li>
+            <li class="done">Phase 03: Virtual Network Bridging<span class="desc">Mengubah konfigurasi lab dari mode terisolasi (NAT) ke mode Bridge.</span></li>
+            <li class="done">Phase 04: Real Production Server & Domain Deployment<span class="desc">Instalasi Nginx, Firewall UFW, dan kustom domain .local.</span></li>
+            <li class="done">Phase 05: Reconnaissance & Advanced Scanning (The Cheat Sheet)<span class="desc">Mempelajari taktik intelijen jaringan (ARP, deteksi jarak, nama perangkat).</span></li>
+            <li class="next">Phase 06: Ghost & Defense Evasion Techniques<span class="desc">Teori Stealth Scan, IDS Evasion, menjebol DROP firewall, dan pemindaian lambat.</span></li>
+            <li class="future">Phase 07: Real-Time Server Monitoring<span class="desc">Target: Menginstal Dashboard Netdata/Cockpit untuk memantau performa CPU/RAM.</span></li>
+            <li class="future">Phase 08: Docker Container Isolation<span class="desc">Target: Membungkus aplikasi ke dalam kontainer terisolasi (sandboxing).</span></li>
+        </ul>
+    </div>
+</body>
+</html>

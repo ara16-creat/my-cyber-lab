@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Tiara - Cyber Security & Network Portfolio</title>
+    <style>
+        body { 
+            font-family: "Courier New", Courier, monospace; 
+            background-color: #0d0e15; 
+            background-image: url("https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1920");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #00ff66; 
+            padding: 40px; 
+        }
+        .container { 
+            max-width: 850px; 
+            margin: 0 auto; 
+            background-color: rgba(18, 19, 26, 0.95); 
+            padding: 40px; 
+            border: 2px solid #00ff66; 
+            border-radius: 8px; 
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.4); 
+        }
+        h1 { color: #00ff66; text-align: center; font-size: 32px; text-transform: uppercase; letter-spacing: 2px; margin-top: 0; text-shadow: 0 0 10px rgba(0,255,102,0.5); }
+        .status { text-align: center; margin-bottom: 30px; font-size: 14px; color: #00e5ff; font-weight: bold; }
+        .status-badge { background-color: #00ff66; color: #000; padding: 2px 6px; border-radius: 3px; font-weight: bold; }
+        h3 { color: #00e5ff; border-bottom: 1px dashed #00ff66; padding-bottom: 8px; margin-top: 30px; font-size: 18px; text-transform: uppercase; }
+        .btn { display: inline-block; margin: 5px; padding: 8px 14px; border: 1px solid #00ff66; background-color: transparent; color: #00ff66; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 13px; transition: 0.3s; cursor: pointer; }
+        .btn:hover { background-color: #00ff66; color: #000; box-shadow: 0 0 10px rgba(0,255,102,0.8); }
+        .btn-contact { border-color: #00e5ff; color: #00e5ff; }
+        .btn-contact:hover { background-color: #00e5ff; color: #000; box-shadow: 0 0 10px rgba(0,229,255,0.8); }
+        ul { list-style-type: none; padding-left: 0; }
+        li { margin-bottom: 12px; line-height: 1.5; padding-left: 25px; position: relative; }
+        .done { color: #00ff66; }
+        .done::before { content: "[✓]"; position: absolute; left: 0; color: #00ff66; font-weight: bold; }
+        .next { color: #00e5ff; }
+        .next::before { content: "[▶]"; position: absolute; left: 0; color: #00e5ff; font-weight: bold; }
+        .future { color: #666; }
+        .future::before { content: "[⏳]"; position: absolute; left: 0; color: #666; }
+        .desc { font-size: 12px; color: #888; display: block; margin-top: 2px; padding-left: 5px; }
+        
+        .interactive-panel { background: rgba(0,0,0,0.6); border: 1px solid #00e5ff; padding: 15px; margin-top: 15px; border-radius: 4px; display: none; }
+        .code-box { background: #000; color: #00ff66; padding: 8px; border-left: 3px solid #00ff66; font-size: 13px; margin: 10px 0; overflow-x: auto; }
+
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        .skill-card { background: rgba(0,0,0,0.4); border: 1px solid #333; padding: 12px; border-radius: 4px; }
+        .skill-name { font-weight: bold; color: #00ff66; }
+        .skill-level { font-size: 12px; color: #00e5ff; }
+    </style>
+    <script>
+        function showTab(tabId) {
+            document.getElementById("panel-nmap").style.display = "none";
+            document.getElementById("panel-tcpdump").style.display = "none";
+            document.getElementById("panel-arp").style.display = "none";
+            document.getElementById(tabId).style.display = "block";
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ TIARA CYBER LAB & PORTFOLIO ⚡</h1>
+        <div class="status">HOSTING STATUS: <span class="status-badge">LIVE ON UBUNTU SERVER</span> | Nginx Web Server</div>
+        
+        <h3>👤 ABOUT ME / OPERATOR PROFILE</h3>
+        <p>Halo! Saya <strong>Tiara</strong>, seorang Linux SysAdmin & Network Security Enthusiast. Halaman ini di-hosting secara mandiri langsung dari mesin Linux Ubuntu lokal saya. Saya berfokus pada manajemen infrastruktur server, otomasi, pemantauan jaringan, serta implementasi pertahanan siber dasar.</p>
+        <p style="color: #00e5ff;">[ Terbuka untuk kesempatan kerja Remote / Freelance secara Global ]</p>
+
+        <h3>🛠️ TECHNICAL SKILLS MATRIX</h3>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-name">Linux System Administration</div>
+                <div class="skill-level">Ubuntu Server, Nginx Configuration, Bash Scripting</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-name">Network Reconnaissance</div>
+                <div class="skill-level">Nmap Stealth Scan (-sS), Port Analysis, OS Detection</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-name">Traffic Analysis & Sniffing</div>
+                <div class="skill-level">Packet Capturing via Tcpdump, Wireshark Protocol Analysis</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-name">Infrastructure Defense</div>
+                <div class="skill-level">UFW Firewall Hardening, Port Security</div>
+            </div>
+        </div>
+
+        <h3>📋 INTERACTIVE LAB PROOFS (LIVE DEMO)</h3>
+        <p style="font-size: 12px; color: #00e5ff;">[ Klik instrumen di bawah untuk melihat dokumentasi command yang saya kuasai ]</p>
+        <button class="btn" onclick="showTab('panel-nmap')">1. NMAP (Recon & Evasion)</button>
+        <button class="btn" onclick="showTab('panel-tcpdump')">2. TCPDUMP (Traffic Capturing)</button>
+        <button class="btn" onclick="showTab('panel-arp')">3. ARP (Hardware Mapping)</button>
+
+        <div id="panel-nmap" class="interactive-panel">
+            <strong style="color: #00e5ff;">[ STEALTH RECONNAISSANCE ]</strong>
+            <div class="code-box">sudo nmap -sS -T2 [Target_IP]</div>
+            <span style="font-size: 12px; color: #ccc;">Implementasi pemindaian senyap (SYN Scan) dengan memotong jabat tangan TCP 3-way handshake untuk menghindari pencatatan log pada firewall target (Defense Evasion).</span>
+        </div>
+
+        <div id="panel-tcpdump" class="interactive-panel">
+            <strong style="color: #00e5ff;">[ NETWORK PACKET CAPTURING ]</strong>
+            <div class="code-box">sudo tcpdump -i eth0 icmp</div>
+            <span style="font-size: 12px; color: #ccc;">Melakukan penyadapan paket jaringan pada *interface* tertentu secara spesifik untuk memantau lalu lintas data keluar-masuk secara real-time.</span>
+        </div>
+
+        <div id="panel-arp" class="interactive-panel">
+            <strong style="color: #00e5ff;">[ MAC TO IP RESOLUTION ]</strong>
+            <div class="code-box">arp -an</div>
+            <span style="font-size: 12px; color: #ccc;">Membongkar data tabel ARP lokal untuk memetakan identitas fisik (MAC Address) perangkat yang aktif dalam satu segmentasi jaringan.</span>
+        </div>
+
+        <h3>📊 ROADMAP & LAB CONTINUITY</h3>
+        <ul>
+            <li class="done">Phase 01: Linux Command Infiltration<span class="desc">Menguasai 100 perintah dasar Linux untuk navigasi sistem.</span></li>
+            <li class="done">Phase 02: Network Fundamental & Sniffing<span class="desc">Membedah IP Address, traceroute, nslookup, dan tcpdump.</span></li>
+            <li class="done">Phase 03: Virtual Network Bridging<span class="desc">Mengubah konfigurasi lab dari mode terisolasi (NAT) ke mode Bridge.</span></li>
+            <li class="done">Phase 04: Real Production Server & Domain Deployment<span class="desc">Instalasi Nginx, Firewall UFW, dan kustom domain .local.</span></li>
+            <li class="done">Phase 05: Reconnaissance & Advanced Scanning (The Cheat Sheet)<span class="desc">Mempelajari taktik intelijen jaringan (ARP, deteksi jarak, nama perangkat).</span></li>
+            <li class="next">Phase 06: Ghost & Defense Evasion Techniques<span class="desc">Teori Stealth Scan, IDS Evasion, menjebol DROP firewall, dan pemindaian lambat.</span></li>
+            <li class="future">Phase 07: Real-Time Server Monitoring<span class="desc">Target: Menginstal Dashboard Netdata/Cockpit untuk memantau performa CPU/RAM.</span></li>
+            <li class="future">Phase 08: Docker Container Isolation<span class="desc">Target: Membungkus aplikasi ke dalam kontainer terisolasi (sandboxing).</span></li>
+        </ul>
+
+        <h3>📨 CONNECT WITH ME (INTEL CHANNELS)</h3>
+        <a href="https://linkedin.com/" target="_blank" class="btn btn-contact">🔗 LinkedIn Profile</a>
+        <a href="https://github.com/" target="_blank" class="btn btn-contact">🐙 GitHub Repository</a>
+    </div>
+</body>
+</html>
