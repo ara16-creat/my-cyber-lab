@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Tiara - Digital Skill Verification</title>
+    <style>
+        body {
+            font-family: "Courier New", Courier, monospace;
+            background-color: #0d0e15;
+            color: #00ff66;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 85vh;
+        }
+        .cert-container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(18, 19, 26, 0.95);
+            padding: 50px;
+            border: 3px double #00ff66;
+            border-radius: 4px;
+            box-shadow: 0 0 40px rgba(0, 255, 102, 0.2);
+            position: relative;
+            text-align: center;
+        }
+        /* Efek garis siber di pojok */
+        .cert-container::before {
+            content: "[ NODE: SECURITY-VERIFIED ]";
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            color: #00e5ff;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        h1 {
+            color: #00e5ff;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(0,229,255,0.4);
+        }
+        .divider {
+            border-bottom: 1px dashed #00ff66;
+            margin: 20px auto;
+            width: 80%;
+        }
+        .cert-to {
+            font-size: 16px;
+            color: #666;
+            text-transform: uppercase;
+        }
+        .name {
+            font-size: 36px;
+            color: #00ff66;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 0 0 15px rgba(0,255,102,0.6);
+            letter-spacing: 2px;
+        }
+        .reason {
+            font-size: 15px;
+            color: #cbd5e1;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+        .skills-verified {
+            display: inline-block;
+            text-align: left;
+            background: rgba(0, 255, 102, 0.05);
+            border: 1px solid #00ff66;
+            padding: 15px 30px;
+            border-radius: 4px;
+            margin-bottom: 40px;
+        }
+        .skills-verified ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .skills-verified li {
+            margin: 8px 0;
+            color: #00e5ff;
+        }
+        .skills-verified li::before {
+            content: "► ";
+            color: #00ff66;
+        }
+        .footer-cert {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+        .stamp {
+            border: 2px solid #00ff66;
+            color: #00ff66;
+            padding: 8px 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transform: rotate(-5deg);
+            box-shadow: 0 0 8px rgba(0,255,102,0.4);
+            font-size: 14px;
+        }
+        .btn-back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 8px 15px;
+            border: 1px solid #00e5ff;
+            background: transparent;
+            color: #00e5ff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        .btn-back:hover {
+            background: #00e5ff;
+            color: #000;
+            box-shadow: 0 0 10px rgba(0,229,255,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cert-container">
+        <h1>CERTIFICATE OF CORE COMPETENCY</h1>
+        <div class="cert-to">THIS DIGITAL MATRIX VERIFIES THAT</div>
+        
+        <div class="name">TIARA SRI WULANDARI</div>
+        
+        <div class="divider"></div>
+        
+        <div class="reason">
+            Telah sukses mendemonstrasikan keahlian teknis operasional, manajemen infrastruktur jaringan mandiri, konfigurasi web server lokal, serta otomatisasi tingkat lanjut pada lingkungan laboratorium siber lokal.
+        </div>
+
+        <div class="skills-verified">
+            <ul>
+                <li>Linux Ubuntu Server Administration</li>
+                <li>Git Deployment & Infrastructure Synchronization</li>
+                <li>n8n AI Workflow Automation Specialist</li>
+                <li>Basic Network Security & Monitoring</li>
+            </ul>
+        </div>
+
+        <div class="footer-cert">
+            <div>
+                STATUS: SECURE_VALIDATED<br>
+                DATE: 2026-06-26
+            </div>
+            <div class="stamp">SYSTEM VERIFIED</div>
+            <div>
+                ISSUED BY: CYBER LAB NODE<br>
+                AUTH_ID: #TL-9941-2026
+            </div>
+        </div>
+
+        <br>
+        <a href="portfolio.html" class="btn-back">← RETURN TO PORTFOLIO</a>
+    </div>
+
+</body>
+</html>
